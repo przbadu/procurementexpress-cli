@@ -141,6 +141,24 @@ export function registerAuthCommands(program: Command): void {
     });
 
   auth
+    .command("update-profile")
+    .description("Update current user profile")
+    .option("--name <name>", "display name")
+    .option("--phone-number <phone>", "phone number")
+    .option("--approver-name <name>", "approver display name")
+    .action(async (cmdOpts) => {
+      const parentOpts = program.opts<GlobalOptions>();
+      const format = resolveFormat(parentOpts);
+      const client = createApiClient(parentOpts);
+      const data: Record<string, unknown> = {};
+      if (cmdOpts.name) data.name = cmdOpts.name;
+      if (cmdOpts.phoneNumber) data.phone_number = cmdOpts.phoneNumber;
+      if (cmdOpts.approverName) data.approver_name = cmdOpts.approverName;
+      const result = await client.put(client.buildPath("/user"), { user: data });
+      output(result, format);
+    });
+
+  auth
     .command("whoami")
     .description("Show current user profile from the API")
     .action(async () => {

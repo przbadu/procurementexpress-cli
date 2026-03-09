@@ -292,4 +292,14 @@ export function registerPoCommands(program: Command): void {
       const result = await client.get(client.buildPath("/purchase_orders/pending_request_count"));
       output(result, resolveFormat(opts));
     });
+
+  po.command("mark-as-paid")
+    .description("Mark a purchase order as paid")
+    .argument("<id>", "PO ID, approval-key, or slug")
+    .action(async (id: string) => {
+      const opts = program.opts<GlobalOptions>();
+      const client = createApiClient(opts);
+      const result = await client.post(client.buildPath(`/purchase_orders/${id}/mark_as_paid`));
+      output(result, resolveFormat(opts));
+    });
 }

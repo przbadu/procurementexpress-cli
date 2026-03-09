@@ -1,3 +1,4 @@
+import { basename } from "node:path";
 import type { ApiError } from "./types.js";
 
 export type ApiVersion = "v1" | "v3";
@@ -158,5 +159,51 @@ export class ApiClient {
 
   async delete<T>(path: string, extraHeaders?: Record<string, string>): Promise<T> {
     return this.request<T>("DELETE", path, undefined, extraHeaders);
+  }
+
+  async upload<T>(path: string, filePath: string): Promise<T> {
+    const url = `${this.baseUrl}${path}`;
+    const headers: Record<string, string> = {};
+
+    if (this.token) {
+      if (this.authMode === "v1") {
+        headers["authentication_token"] = this.token;
+      } else {
+        headers["Authorization"] = `Bearer ${this.token}`;
+      }
+    }
+    if (this.companyId) {
+      headers["app_company_id"] = this.companyId;
+    }
+
+    const { readFileSync } = await import("node:fs");
+    const fileBuffer = readFileSync(filePath);
+    const fileName = basename(filePath);
+
+    const formData = new FormData();
+    formData.append("file", new File([fileBuffer], fileName));
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers,
+      body: formData,
+    });
+
+    if (!response.ok) {
+      let message: string;
+      try {
+        const errorBody = (await response.json()) as ApiError;
+        message = errorBody.message || response.statusText;
+      } catch {
+        message = response.statusText;
+      }
+      throw new ApiClientError(response.status, `${response.status}: ${message}`);
+    }
+
+    if (response.status === 204) {
+      return {} as T;
+    }
+
+    return (await response.json()) as T;
   }
 }

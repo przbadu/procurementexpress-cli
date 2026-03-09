@@ -3,9 +3,10 @@ name: pex:suppliers
 description: >
   ProcurementExpress supplier and product management via CLI. Use when listing, viewing,
   creating, or updating suppliers (vendors) and their products (catalog items).
-  CLI commands: pex supplier list|show|create|update|top and pex product list|show|create|
-  update. Triggers on: supplier, vendor, product, catalog, SKU, top suppliers, supplier
-  search, product list.
+  Also covers SAM.gov supplier audit checks.
+  CLI commands: pex supplier list|show|create|update|top|check-sam|sam-status and
+  pex product list|show|create|update. Triggers on: supplier, vendor, product, catalog,
+  SKU, top suppliers, supplier search, product list, SAM.gov, supplier audit, UEI, CAGE.
 ---
 
 # ProcurementExpress Suppliers & Products
@@ -63,6 +64,15 @@ pex product create --description="Widget A" --supplier-id=42 \
 
 # Update
 pex product update 99 --unit-price=12.99
+```
+
+## SAM.gov Supplier Audit
+
+Check supplier status against the US government SAM.gov registry.
+
+```bash
+pex supplier check-sam 42      # trigger SAM.gov audit check
+pex supplier sam-status 42     # get current SAM.gov status
 ```
 
 ## Key Supplier Response Fields

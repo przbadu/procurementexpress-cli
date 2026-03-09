@@ -95,6 +95,26 @@ export function registerSupplierCommands(program: Command): void {
       output(result, resolveFormat(opts));
     });
 
+  supplier.command("check-sam")
+    .description("Run SAM.gov audit check on a supplier")
+    .argument("<id>", "supplier ID")
+    .action(async (id: string) => {
+      const opts = program.opts<GlobalOptions>();
+      const client = createApiClient(opts);
+      const result = await client.post(client.buildPath(`/suppliers/${id}/check_sam`));
+      output(result, resolveFormat(opts));
+    });
+
+  supplier.command("sam-status")
+    .description("Get SAM.gov status for a supplier")
+    .argument("<id>", "supplier ID")
+    .action(async (id: string) => {
+      const opts = program.opts<GlobalOptions>();
+      const client = createApiClient(opts);
+      const result = await client.get(client.buildPath(`/suppliers/${id}/sam_gov_status`));
+      output(result, resolveFormat(opts));
+    });
+
   supplier.command("top")
     .description("Get top suppliers")
     .option("--top <n>", "number of top suppliers")

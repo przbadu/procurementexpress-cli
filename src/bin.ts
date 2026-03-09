@@ -16,6 +16,8 @@ import { registerTaxRateCommands } from "./commands/tax-rate.js";
 import { registerWebhookCommands } from "./commands/webhook.js";
 import { registerCommentCommands } from "./commands/comment.js";
 import { registerSupplementaryCommands } from "./commands/supplementary.js";
+import { registerComplianceCommands } from "./commands/compliance.js";
+import { registerUploadCommands } from "./commands/upload.js";
 
 const program = createProgram();
 
@@ -33,6 +35,8 @@ registerApprovalFlowCommands(program);
 registerTaxRateCommands(program);
 registerWebhookCommands(program);
 registerCommentCommands(program);
+registerComplianceCommands(program);
+registerUploadCommands(program);
 registerSupplementaryCommands(program);
 
 program.parseAsync(process.argv).catch((err: Error) => {

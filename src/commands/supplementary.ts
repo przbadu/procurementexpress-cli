@@ -128,4 +128,20 @@ export function registerSupplementaryCommands(program: Command): void {
       const result = await client.get(client.buildPath("/send_to_supplier_templates"));
       output(result, resolveFormat(opts));
     });
+
+  template.command("forward")
+    .description("Forward a template to supplier")
+    .argument("<id>", "template ID")
+    .requiredOption("--emails <emails>", "comma-separated recipient emails")
+    .option("--po-id <id>", "purchase order ID")
+    .option("--note <note>", "additional note")
+    .action(async (id: string, cmdOpts) => {
+      const opts = program.opts<GlobalOptions>();
+      const client = createApiClient(opts);
+      const body: Record<string, unknown> = { emails: cmdOpts.emails };
+      if (cmdOpts.poId) body.purchase_order_id = Number(cmdOpts.poId);
+      if (cmdOpts.note) body.note = cmdOpts.note;
+      const result = await client.post(client.buildPath(`/send_to_supplier_templates/${id}/forward`), body);
+      output(result, resolveFormat(opts));
+    });
 }

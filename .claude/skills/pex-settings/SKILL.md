@@ -95,6 +95,7 @@ pex qbo-class show 12
 
 ```bash
 pex template list  # email templates for forwarding POs
+pex template forward 5 --emails="vendor@co.com" --po-id=123 --note="Please review"
 ```
 
 ## Where Reference Data Is Used

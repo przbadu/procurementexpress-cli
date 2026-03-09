@@ -6,9 +6,11 @@ description: >
   Also handles delivery tracking, PDF generation, forwarding POs to suppliers, and comments.
   CLI commands: pex purchase-order (alias: pex po) list|show|create|update|approve|reject|
   override|cancel|archive|delete|pdf|forward|receive|cancel-receiving|complete-delivery|
-  pending-requests|pending-count. Also: pex comment add-purchase-order.
+  pending-requests|pending-count|mark-as-paid. Also: pex comment add-purchase-order,
+  pex compliance check|justify|memo|audit-trail, pex upload po|comment|status.
   Triggers on: purchase order, PO, create PO, approve PO, reject PO, PO delivery, PO PDF,
-  forward PO, PO comment, pending approvals, pending requests, line items, PO status.
+  forward PO, PO comment, pending approvals, pending requests, line items, PO status,
+  mark as paid, compliance, audit trail, upload attachment.
 ---
 
 # ProcurementExpress Purchase Orders
@@ -144,6 +146,31 @@ pex po override 12345  # finance role, no token needed
 pex po cancel 12345
 pex po archive 12345       # toggle archive (call again to dearchive)
 pex po delete 12345        # permanent delete
+pex po mark-as-paid 12345  # mark PO as paid
+```
+
+## Compliance
+
+Run compliance checks, justify violations, generate memos, and view audit trails.
+
+```bash
+pex compliance check 12345                  # run compliance check on a PO
+pex compliance justify 12345 \
+  --violation-id=1 \
+  --justification="Emergency procurement approved by CFO"
+pex compliance memo 12345                   # generate compliance memo
+pex compliance audit-trail 12345            # view audit trail
+```
+
+## File Uploads
+
+Attach files to purchase orders or PO comments.
+
+```bash
+pex upload po 12345 --file=./invoice.pdf            # upload to PO
+pex upload comment 12345 --comment-id=67 \
+  --file=./receipt.png                               # upload to PO comment
+pex upload status 99                                 # check upload status
 ```
 
 ## Delivery
