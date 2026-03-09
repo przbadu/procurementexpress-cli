@@ -35,7 +35,11 @@ pex invoice show 456
 
 ## Create
 
+**IMPORTANT:** Invoices should ALWAYS include `--line-items` with at least one line item.
+This applies to both standalone invoices and PO-linked invoices.
+
 ```bash
+# Standalone invoice (not linked to any PO)
 pex invoice create \
   --invoice-number="INV-2024-001" \
   --supplier-id=10 \
@@ -43,23 +47,48 @@ pex invoice create \
   --due-date="2024-04-01" \
   --gross-amount=5000 \
   --currency-id=1 \
+  --standalone \
+  --line-items='[
+    {"description":"Office supplies","unit_price":100,"quantity":50}
+  ]'
+
+# PO-linked invoice
+pex invoice create \
+  --invoice-number="INV-2024-002" \
+  --supplier-id=10 \
+  --issue-date="2024-03-01" \
+  --due-date="2024-04-01" \
+  --gross-amount=6000 \
+  --currency-id=1 \
   --po-ids=123,456 \
   --line-items='[
-    {"description":"Laptops","unit_price":1200,"quantity":5,"purchase_order_id":123}
+    {"description":"Laptops","unit_price":1200,"quantity":5,"purchase_order_id":123,"purchase_order_item_id":200}
   ]'
 ```
 
+### Create/Update Options
+
+- `--invoice-number`: invoice reference number
+- `--supplier-id`: supplier ID
+- `--issue-date`, `--due-date`, `--uploaded-date`, `--received-date`: date fields
+- `--gross-amount`: total gross amount
+- `--currency-id`: currency ID
 - `--standalone`: flag for invoices not linked to any PO
+- `--po-ids`: comma-separated PO IDs to link (for PO-linked invoices)
 - `--payment-term-id`: from company settings
+- `--line-items`: **required** — JSON array of line items (see fields below)
 - `--custom-fields`: JSON array of `[{"value":"x","custom_field_id":1}]`
 
 ### Line Item Fields
 
 Each line item object supports:
-- `description`, `unit_price`, `quantity`, `vat`, `net_amount`, `sequence_no`
+- `description` (required), `unit_price` (required), `quantity` (required)
+- `vat`, `net_amount`, `sequence_no`
 - `tax_rate_id`, `chart_of_account_id`, `qbo_customer_id`, `quickbooks_class_id`
-- `purchase_order_id`, `purchase_order_item_id` — link to PO line item
+- `purchase_order_id`, `purchase_order_item_id` — link to specific PO line item
 - `billable_status` — for QuickBooks
+- `tax_exception` — exempt from tax calculation
+- `custom_field_values_attributes`: `[{"value":"x","custom_field_id":1}]`
 
 ## Update
 

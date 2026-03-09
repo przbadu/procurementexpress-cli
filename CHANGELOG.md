@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **pex-suppliers** — Added SAM.gov supplier audit commands
 - **pex-settings** — Added template forward command
 - **pex-setup** — Added `auth update-profile` command
+- **pex-invoices** — Clarified that `--line-items` is required for both standalone and PO-linked invoices; added separate examples for each; documented all create/update options and line item fields including `tax_exception` and `custom_field_values_attributes`
 
 ## [0.1.0] - 2026-03-09
 
