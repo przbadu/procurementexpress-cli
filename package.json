@@ -1,0 +1,40 @@
+{
+  "name": "@procurementexpress/cli",
+  "version": "0.1.0",
+  "description": "CLI for ProcurementExpress API — lightweight alternative to MCP for AI agents",
+  "type": "module",
+  "bin": {
+    "pex": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "procurement",
+    "purchase-order",
+    "invoice",
+    "cli",
+    "api"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^13.0.0",
+    "conf": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
