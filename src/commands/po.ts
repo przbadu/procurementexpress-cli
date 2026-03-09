@@ -269,6 +269,21 @@ export function registerPoCommands(program: Command): void {
       output(result, resolveFormat(opts));
     });
 
+  po.command("pending-requests")
+    .alias("pending")
+    .description("List purchase orders pending your approval")
+    .option("--page <n>", "page number", "1")
+    .action(async (cmdOpts) => {
+      const opts = program.opts<GlobalOptions>();
+      const client = createApiClient(opts);
+      const params = new URLSearchParams();
+      if (cmdOpts.page) params.set("page", cmdOpts.page);
+      const query = params.toString();
+      const path = `${client.buildPath("/purchase_orders/pending_requests")}${query ? `?${query}` : ""}`;
+      const result = await client.get(path);
+      output(result, resolveFormat(opts));
+    });
+
   po.command("pending-count")
     .description("Get count of pending approval requests")
     .action(async () => {

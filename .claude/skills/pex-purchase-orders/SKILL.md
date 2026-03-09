@@ -6,9 +6,9 @@ description: >
   Also handles delivery tracking, PDF generation, forwarding POs to suppliers, and comments.
   CLI commands: pex purchase-order (alias: pex po) list|show|create|update|approve|reject|
   override|cancel|archive|delete|pdf|forward|receive|cancel-receiving|complete-delivery|
-  pending-count. Also: pex comment add-purchase-order.
+  pending-requests|pending-count. Also: pex comment add-purchase-order.
   Triggers on: purchase order, PO, create PO, approve PO, reject PO, PO delivery, PO PDF,
-  forward PO, PO comment, pending approvals, line items, PO status.
+  forward PO, PO comment, pending approvals, pending requests, line items, PO status.
 ---
 
 # ProcurementExpress Purchase Orders
@@ -17,11 +17,57 @@ description: >
 
 Authenticate and set active company first (pex:setup skill).
 
+## IMPORTANT: "Requests" vs "Purchase Orders"
+
+These terms have different meanings — use the correct command:
+
+- **"Pending requests"** / **"requests"** = POs waiting for the **current user to approve**.
+  These are items in the user's **approver queue**.
+  → Use `pex po pending-requests` or `pex po pending-count`
+  → Example user phrases: "how many pending requests are there?", "show my requests",
+    "what do I need to approve?"
+
+- **"Pending purchase orders"** = POs with **status == "pending"** (general list filter).
+  These may have been submitted by anyone and are awaiting approval from someone.
+  → Use `pex po list --status=pending`
+  → Example user phrases: "how many pending purchase orders do I have?",
+    "list pending POs", "show purchase orders with pending status"
+
+- **"Purchase orders"** (without qualifier) = POs that are **approved, paid, or delivered**.
+  → Use `pex po list` with appropriate `--status` filter (approved, paid, etc.)
+  → Example user phrases: "show my purchase orders", "list approved POs"
+
+## Pending Requests (Approver Workflow)
+
+For approvers checking and acting on POs assigned to them:
+
+```bash
+# Check how many POs are waiting for your approval
+pex po pending-count
+
+# List POs pending your approval (paginated)
+pex po pending-requests              # alias: pex po pending
+pex po pending-requests --page=2
+
+# Review a specific PO
+pex po show 12345  # → check approver_requests[].accept_token / reject_token
+
+# Take action
+pex po approve 12345 --token=<accept_token>
+pex po reject 12345 --token=<reject_token>
+pex po override 12345  # finance role, no token needed
+pex po cancel 12345
+```
+
 ## List & Show
 
 ```bash
-# List with filters and pagination
-pex po list --status=pending --page=1
+# List purchase orders (approved/paid/delivered — post-approval)
+pex po list --status=approved --page=1
+pex po list --status=paid
+pex po list --status=pending   # POs with pending status (NOT the approver queue)
+
+# Other filters
 pex po list --search="laptop" --supplier-id=10
 pex po list --date-filter=current_month --sort=total_gross_amount --direction=desc
 pex po list --delivery-status=not_delivered --payment-status=unpaid
@@ -98,7 +144,6 @@ pex po override 12345  # finance role, no token needed
 pex po cancel 12345
 pex po archive 12345       # toggle archive (call again to dearchive)
 pex po delete 12345        # permanent delete
-pex po pending-count       # pending approval count for current user
 ```
 
 ## Delivery
