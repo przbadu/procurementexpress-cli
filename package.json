@@ -18,7 +18,8 @@
     "node": ">=20"
   },
   "files": [
-    "dist"
+    "dist",
+    ".claude/skills"
   ],
   "keywords": [
     "procurement",

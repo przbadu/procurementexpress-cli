@@ -348,6 +348,29 @@ npm test             # Run tests
 npm run lint         # Type-check without emitting
 ```
 
+## Release Process
+
+Releases are automated via GitHub Actions. Every PR must:
+
+1. **Bump the version** in `package.json` (CI will reject if unchanged)
+2. **Update `CHANGELOG.md`** with a new version section (CI will reject if missing)
+
+When a PR is merged to `main`:
+
+1. The release workflow builds, tests, and creates a GitHub release with the changelog notes
+2. A git tag `vX.Y.Z` is created
+3. The package is published to npm (requires `NPM_TOKEN` secret)
+
+### Setting up npm publishing
+
+Add `NPM_TOKEN` as a repository secret in GitHub:
+
+```
+Settings → Secrets and variables → Actions → New repository secret
+Name: NPM_TOKEN
+Value: <your npm access token>
+```
+
 ## Project Structure
 
 ```
