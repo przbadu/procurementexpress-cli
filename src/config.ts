@@ -42,7 +42,8 @@ let store: Conf<AppConfig> | null = null;
 function getStore(): Conf<AppConfig> {
   if (!store) {
     store = new Conf<AppConfig>({
-      projectName: "procurementexpress",
+      projectName: "procurementexpress.com",
+      projectSuffix: "",
       defaults: DEFAULT_CONFIG,
     });
   }

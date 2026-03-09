@@ -8,17 +8,44 @@ A lightweight CLI for the [ProcurementExpress](https://procurementexpress.com) A
 
 ## Installation
 
+### CLI
+
 ```bash
-# Install globally
+# Install globally (when published to npm)
 npm install -g @procurementexpress/cli
 
-# Or run from the project
+# Or from source
 git clone https://github.com/przbadu/procurementexpress-cli.git
 cd procurementexpress-cli
 npm install
 npm run build
 npm link
 ```
+
+### Claude Code Skills
+
+The CLI ships with 9 skills that teach AI agents how to use `pex` commands. Copy them into any project:
+
+```bash
+# Copy all pex skills into your project
+cp -r /path/to/procurementexpress-cli/.claude/skills/pex-* /path/to/your-project/.claude/skills/
+
+# Or if installed globally, from the npm package location
+cp -r $(npm root -g)/@procurementexpress/cli/.claude/skills/pex-* .claude/skills/
+```
+
+**Skills included:**
+- `pex:setup` — authentication, company selection, config profiles
+- `pex:purchase-orders` — full PO lifecycle (create, approve, reject, deliver, PDF, forward)
+- `pex:invoices` — invoice lifecycle (create, accept, approve, archive)
+- `pex:budgets` — budget/cost center management
+- `pex:departments` — department management
+- `pex:suppliers` — supplier and product catalog management
+- `pex:payments` — payments for invoices and POs
+- `pex:approval-flows` — approval flow configuration and runs
+- `pex:settings` — tax rates, webhooks, currencies, GL codes, QuickBooks integration
+
+> Once published to npm, skills installation will be automated via `npx @procurementexpress/cli install-skills`.
 
 ## Quick Start
 
@@ -94,7 +121,7 @@ pex config set defaultFormat table
 pex config reset
 ```
 
-Config is stored at `~/.config/procurementexpress-nodejs/config.json`.
+Config is stored at `~/.config/procurementexpress.com/config.json`.
 
 ## Global Options
 
