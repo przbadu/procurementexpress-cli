@@ -70,14 +70,18 @@ pex invoice create \
 
 - `--invoice-number`: invoice reference number
 - `--supplier-id`: supplier ID
-- `--issue-date`, `--due-date`, `--uploaded-date`, `--received-date`: date fields
+- `--issue-date`, `--due-date`, `--uploaded-date`, `--received-date`, `--validation-date`: date fields
 - `--gross-amount`: total gross amount
 - `--currency-id`: currency ID
 - `--standalone`: flag for invoices not linked to any PO
 - `--po-ids`: comma-separated PO IDs to link (for PO-linked invoices)
 - `--payment-term-id`: from company settings
+- `--sage-exported`: mark as exported to Sage
+- `--confidence-score`: AI extraction confidence score
+- `--digital-invoice`: mark as digital invoice
 - `--line-items`: **required** — JSON array of line items (see fields below)
 - `--custom-fields`: JSON array of `[{"value":"x","custom_field_id":1}]`
+- `--uploads`: JSON array of supplier invoice uploads `[{"file":"..."}]`
 
 ### Line Item Fields
 

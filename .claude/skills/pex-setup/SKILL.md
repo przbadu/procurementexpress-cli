@@ -111,7 +111,8 @@ pex config set defaultFormat table
 
 ```bash
 pex auth whoami    # Get current user profile with company memberships and roles
-pex auth update-profile --name="Jane Doe" --phone-number="+1-555-0100" --approver-name="J. Doe"
+pex auth update-profile --name="Jane Doe" --first-name="Jane" --last-name="Doe" \
+  --email="jane@co.com" --phone-number="+1-555-0100"
 ```
 
 ## Typical Setup Workflow

@@ -57,6 +57,7 @@ export function registerInvoiceCommands(program: Command): void {
     .description("Create a new invoice")
     .option("--invoice-number <number>", "invoice number/reference")
     .option("--issue-date <date>", "issue date")
+    .option("--validation-date <date>", "validation date")
     .option("--uploaded-date <date>", "upload date")
     .option("--received-date <date>", "received date")
     .option("--due-date <date>", "due date")
@@ -65,15 +66,20 @@ export function registerInvoiceCommands(program: Command): void {
     .option("--supplier-id <id>", "supplier ID")
     .option("--standalone", "standalone invoice (not linked to PO)")
     .option("--payment-term-id <id>", "payment term ID")
+    .option("--sage-exported", "mark as exported to Sage")
+    .option("--confidence-score <score>", "AI extraction confidence score")
+    .option("--digital-invoice", "mark as digital invoice")
     .option("--po-ids <ids>", "comma-separated PO IDs to link")
     .option("--line-items <json>", "line items as JSON array")
     .option("--custom-fields <json>", "custom field values as JSON array")
+    .option("--uploads <json>", "supplier invoice uploads as JSON array")
     .action(async (cmdOpts) => {
       const opts = program.opts<GlobalOptions>();
       const client = createApiClient(opts);
       const invoiceData: Record<string, unknown> = {};
       if (cmdOpts.invoiceNumber) invoiceData.invoice_number = cmdOpts.invoiceNumber;
       if (cmdOpts.issueDate) invoiceData.issue_date = cmdOpts.issueDate;
+      if (cmdOpts.validationDate) invoiceData.validation_date = cmdOpts.validationDate;
       if (cmdOpts.uploadedDate) invoiceData.uploaded_date = cmdOpts.uploadedDate;
       if (cmdOpts.receivedDate) invoiceData.received_date = cmdOpts.receivedDate;
       if (cmdOpts.dueDate) invoiceData.due_date = cmdOpts.dueDate;
@@ -82,9 +88,13 @@ export function registerInvoiceCommands(program: Command): void {
       if (cmdOpts.supplierId) invoiceData.supplier_id = Number(cmdOpts.supplierId);
       if (cmdOpts.standalone) invoiceData.standalone_invoice = true;
       if (cmdOpts.paymentTermId) invoiceData.payment_term_id = Number(cmdOpts.paymentTermId);
+      if (cmdOpts.sageExported) invoiceData.sage_exported = true;
+      if (cmdOpts.confidenceScore) invoiceData.confidence_score = Number(cmdOpts.confidenceScore);
+      if (cmdOpts.digitalInvoice) invoiceData.digital_invoice = true;
       if (cmdOpts.poIds) invoiceData.selected_purchase_order_ids = cmdOpts.poIds.split(",").map(Number);
       if (cmdOpts.lineItems) invoiceData.invoice_line_items_attributes = JSON.parse(cmdOpts.lineItems);
       if (cmdOpts.customFields) invoiceData.custom_field_values_attributes = JSON.parse(cmdOpts.customFields);
+      if (cmdOpts.uploads) invoiceData.supplier_invoice_uploads_attributes = JSON.parse(cmdOpts.uploads);
       const result = await client.post(client.buildPath("/invoices"), { invoice: invoiceData });
       output(result, resolveFormat(opts));
     });
@@ -94,6 +104,7 @@ export function registerInvoiceCommands(program: Command): void {
     .argument("<id>", "invoice ID")
     .option("--invoice-number <number>", "invoice number")
     .option("--issue-date <date>", "issue date")
+    .option("--validation-date <date>", "validation date")
     .option("--uploaded-date <date>", "upload date")
     .option("--received-date <date>", "received date")
     .option("--due-date <date>", "due date")
@@ -102,15 +113,20 @@ export function registerInvoiceCommands(program: Command): void {
     .option("--supplier-id <id>", "supplier ID")
     .option("--standalone", "standalone invoice flag")
     .option("--payment-term-id <id>", "payment term ID")
+    .option("--sage-exported", "mark as exported to Sage")
+    .option("--confidence-score <score>", "AI extraction confidence score")
+    .option("--digital-invoice", "mark as digital invoice")
     .option("--po-ids <ids>", "comma-separated PO IDs to link")
     .option("--line-items <json>", "line items as JSON array")
     .option("--custom-fields <json>", "custom field values as JSON array")
+    .option("--uploads <json>", "supplier invoice uploads as JSON array")
     .action(async (id: string, cmdOpts) => {
       const opts = program.opts<GlobalOptions>();
       const client = createApiClient(opts);
       const invoiceData: Record<string, unknown> = {};
       if (cmdOpts.invoiceNumber) invoiceData.invoice_number = cmdOpts.invoiceNumber;
       if (cmdOpts.issueDate) invoiceData.issue_date = cmdOpts.issueDate;
+      if (cmdOpts.validationDate) invoiceData.validation_date = cmdOpts.validationDate;
       if (cmdOpts.uploadedDate) invoiceData.uploaded_date = cmdOpts.uploadedDate;
       if (cmdOpts.receivedDate) invoiceData.received_date = cmdOpts.receivedDate;
       if (cmdOpts.dueDate) invoiceData.due_date = cmdOpts.dueDate;
@@ -119,9 +135,13 @@ export function registerInvoiceCommands(program: Command): void {
       if (cmdOpts.supplierId) invoiceData.supplier_id = Number(cmdOpts.supplierId);
       if (cmdOpts.standalone) invoiceData.standalone_invoice = true;
       if (cmdOpts.paymentTermId) invoiceData.payment_term_id = Number(cmdOpts.paymentTermId);
+      if (cmdOpts.sageExported) invoiceData.sage_exported = true;
+      if (cmdOpts.confidenceScore) invoiceData.confidence_score = Number(cmdOpts.confidenceScore);
+      if (cmdOpts.digitalInvoice) invoiceData.digital_invoice = true;
       if (cmdOpts.poIds) invoiceData.selected_purchase_order_ids = cmdOpts.poIds.split(",").map(Number);
       if (cmdOpts.lineItems) invoiceData.invoice_line_items_attributes = JSON.parse(cmdOpts.lineItems);
       if (cmdOpts.customFields) invoiceData.custom_field_values_attributes = JSON.parse(cmdOpts.customFields);
+      if (cmdOpts.uploads) invoiceData.supplier_invoice_uploads_attributes = JSON.parse(cmdOpts.uploads);
       const result = await client.put(client.buildPath(`/invoices/${id}`), { invoice: invoiceData });
       output(result, resolveFormat(opts));
     });

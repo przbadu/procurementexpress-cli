@@ -36,6 +36,7 @@ export function registerWebhookCommands(program: Command): void {
     .requiredOption("--event-type <events>", "comma-separated event types")
     .option("--json-wrapper <wrapper>", "JSON wrapper key")
     .option("--send-as-text", "send as text instead of JSON")
+    .option("--authentication-header <header>", "authentication header value")
     .option("--basic-auth-uname <uname>", "basic auth username")
     .option("--basic-auth-pword <pword>", "basic auth password")
     .option("--attributes <json>", "webhook attributes as JSON array")
@@ -49,9 +50,10 @@ export function registerWebhookCommands(program: Command): void {
       };
       if (cmdOpts.jsonWrapper) data.json_wrapper = cmdOpts.jsonWrapper;
       if (cmdOpts.sendAsText) data.send_as_text = true;
+      if (cmdOpts.authenticationHeader) data.authentication_header = cmdOpts.authenticationHeader;
       if (cmdOpts.basicAuthUname) data.basic_auth_uname = cmdOpts.basicAuthUname;
       if (cmdOpts.basicAuthPword) data.basic_auth_pword = cmdOpts.basicAuthPword;
-      if (cmdOpts.attributes) data.webhook_attributes = JSON.parse(cmdOpts.attributes);
+      if (cmdOpts.attributes) data.webhook_attributes_attributes = JSON.parse(cmdOpts.attributes);
       const result = await client.post(client.buildPath("/webhooks"), { webhook: data });
       output(result, resolveFormat(opts));
     });
@@ -64,6 +66,7 @@ export function registerWebhookCommands(program: Command): void {
     .option("--event-type <events>", "comma-separated event types")
     .option("--json-wrapper <wrapper>", "JSON wrapper key")
     .option("--send-as-text", "send as text")
+    .option("--authentication-header <header>", "authentication header value")
     .option("--basic-auth-uname <uname>", "basic auth username")
     .option("--basic-auth-pword <pword>", "basic auth password")
     .option("--archived", "archive webhook")
@@ -77,10 +80,11 @@ export function registerWebhookCommands(program: Command): void {
       if (cmdOpts.eventType) data.event_type = cmdOpts.eventType.split(",");
       if (cmdOpts.jsonWrapper) data.json_wrapper = cmdOpts.jsonWrapper;
       if (cmdOpts.sendAsText) data.send_as_text = true;
+      if (cmdOpts.authenticationHeader) data.authentication_header = cmdOpts.authenticationHeader;
       if (cmdOpts.basicAuthUname) data.basic_auth_uname = cmdOpts.basicAuthUname;
       if (cmdOpts.basicAuthPword) data.basic_auth_pword = cmdOpts.basicAuthPword;
       if (cmdOpts.archived) data.archived = true;
-      if (cmdOpts.attributes) data.webhook_attributes = JSON.parse(cmdOpts.attributes);
+      if (cmdOpts.attributes) data.webhook_attributes_attributes = JSON.parse(cmdOpts.attributes);
       const result = await client.put(client.buildPath(`/webhooks/${id}`), { webhook: data });
       output(result, resolveFormat(opts));
     });

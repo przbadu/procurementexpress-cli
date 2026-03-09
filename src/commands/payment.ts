@@ -25,9 +25,10 @@ export function registerPaymentCommands(program: Command): void {
     .option("--reference <ref>", "reference")
     .option("--payment-mode <mode>", "payment mode")
     .option("--status <status>", "payment status")
-    .option("--invoices <json>", "invoices as JSON array")
-    .option("--purchase-orders <json>", "purchase orders as JSON array")
-    .option("--comments <json>", "comments as JSON array")
+    .option("--user-id <id>", "user ID")
+    .option("--invoices <json>", "invoice links as JSON: [{npayment_id,invoice_id,gross_amount}]")
+    .option("--purchase-orders <json>", "PO links as JSON: [{npayment_id,purchase_order_id,budget_id,gross_amount}]")
+    .option("--comments <json>", "comments as JSON: [{comment,creator_id}]")
     .action(async (cmdOpts) => {
       const opts = program.opts<GlobalOptions>();
       const client = createApiClient(opts);
@@ -41,9 +42,10 @@ export function registerPaymentCommands(program: Command): void {
       if (cmdOpts.reference) data.reference = cmdOpts.reference;
       if (cmdOpts.paymentMode) data.payment_mode = cmdOpts.paymentMode;
       if (cmdOpts.status) data.status = cmdOpts.status;
-      if (cmdOpts.invoices) data.invoices = JSON.parse(cmdOpts.invoices);
-      if (cmdOpts.purchaseOrders) data.purchase_orders = JSON.parse(cmdOpts.purchaseOrders);
-      if (cmdOpts.comments) data.comments = JSON.parse(cmdOpts.comments);
+      if (cmdOpts.userId) data.user_id = Number(cmdOpts.userId);
+      if (cmdOpts.invoices) data.npayment_invoices_attributes = JSON.parse(cmdOpts.invoices);
+      if (cmdOpts.purchaseOrders) data.npayment_link_orders_attributes = JSON.parse(cmdOpts.purchaseOrders);
+      if (cmdOpts.comments) data.npayment_comments_attributes = JSON.parse(cmdOpts.comments);
       const result = await client.post(client.buildPath("/npayments"), { npayment: data });
       output(result, resolveFormat(opts));
     });
@@ -60,8 +62,8 @@ export function registerPaymentCommands(program: Command): void {
       const data: Record<string, unknown> = {};
       if (cmdOpts.amount) data.amount = Number(cmdOpts.amount);
       if (cmdOpts.note) data.note = cmdOpts.note;
-      if (cmdOpts.itemPayments) data.item_payments = JSON.parse(cmdOpts.itemPayments);
-      const result = await client.post(client.buildPath(`/purchase_orders/${poId}/payments`), data);
+      if (cmdOpts.itemPayments) data.purchase_order_item_payments_attributes = JSON.parse(cmdOpts.itemPayments);
+      const result = await client.post(client.buildPath(`/purchase_orders/${poId}/payments`), { payment: data });
       output(result, resolveFormat(opts));
     });
 }

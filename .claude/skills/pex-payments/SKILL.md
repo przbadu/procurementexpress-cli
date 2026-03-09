@@ -31,9 +31,10 @@ pex payment create \
   --currency-id=1 \
   --amount=5000 \
   --reference="PAY-2024-001" \
+  --user-id=1 \
   --invoices='[{"invoice_id":456,"gross_amount":3000}]' \
-  --purchase-orders='[{"purchase_order_id":123,"gross_amount":2000}]' \
-  --comments='[{"comment":"Q1 settlement"}]'
+  --purchase-orders='[{"purchase_order_id":123,"budget_id":5,"gross_amount":2000}]' \
+  --comments='[{"comment":"Q1 settlement","creator_id":1}]'
 ```
 
 #### Payment Types (`--ptype`)

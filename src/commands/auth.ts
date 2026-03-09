@@ -144,16 +144,20 @@ export function registerAuthCommands(program: Command): void {
     .command("update-profile")
     .description("Update current user profile")
     .option("--name <name>", "display name")
+    .option("--first-name <name>", "first name")
+    .option("--last-name <name>", "last name")
+    .option("--email <email>", "email address")
     .option("--phone-number <phone>", "phone number")
-    .option("--approver-name <name>", "approver display name")
     .action(async (cmdOpts) => {
       const parentOpts = program.opts<GlobalOptions>();
       const format = resolveFormat(parentOpts);
       const client = createApiClient(parentOpts);
       const data: Record<string, unknown> = {};
       if (cmdOpts.name) data.name = cmdOpts.name;
+      if (cmdOpts.firstName) data.first_name = cmdOpts.firstName;
+      if (cmdOpts.lastName) data.last_name = cmdOpts.lastName;
+      if (cmdOpts.email) data.email = cmdOpts.email;
       if (cmdOpts.phoneNumber) data.phone_number = cmdOpts.phoneNumber;
-      if (cmdOpts.approverName) data.approver_name = cmdOpts.approverName;
       const result = await client.put(client.buildPath("/user"), { user: data });
       output(result, format);
     });

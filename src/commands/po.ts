@@ -81,6 +81,7 @@ export function registerPoCommands(program: Command): void {
     .requiredOption("--line-items <json>", "line items as JSON array")
     .option("--approver-list <ids>", "comma-separated approver user IDs")
     .option("--custom-fields <json>", "custom field values as JSON array")
+    .option("--aff-link <link>", "approval flow link")
     .action(async (cmdOpts) => {
       const opts = program.opts<GlobalOptions>();
       const client = createApiClient(opts);
@@ -100,6 +101,7 @@ export function registerPoCommands(program: Command): void {
       if (cmdOpts.onBehalfOf) poData.on_behalf_of = Number(cmdOpts.onBehalfOf);
       if (cmdOpts.approverList) poData.approver_list = cmdOpts.approverList.split(",").map(Number);
       if (cmdOpts.customFields) poData.custom_field_values_attributes = JSON.parse(cmdOpts.customFields);
+      if (cmdOpts.affLink) poData.aff_link = cmdOpts.affLink;
       const body = { commit: cmdOpts.commit, purchase_order: poData };
       const result = await client.post(client.buildPath("/purchase_orders"), body);
       output(result, resolveFormat(opts));
@@ -119,6 +121,7 @@ export function registerPoCommands(program: Command): void {
     .option("--line-items <json>", "line items as JSON array")
     .option("--approver-list <ids>", "comma-separated approver user IDs")
     .option("--custom-fields <json>", "custom field values as JSON array")
+    .option("--aff-link <link>", "approval flow link")
     .action(async (id: string, cmdOpts) => {
       const opts = program.opts<GlobalOptions>();
       const client = createApiClient(opts);
@@ -133,6 +136,7 @@ export function registerPoCommands(program: Command): void {
       if (cmdOpts.lineItems) poData.purchase_order_items_attributes = JSON.parse(cmdOpts.lineItems);
       if (cmdOpts.approverList) poData.approver_list = cmdOpts.approverList.split(",").map(Number);
       if (cmdOpts.customFields) poData.custom_field_values_attributes = JSON.parse(cmdOpts.customFields);
+      if (cmdOpts.affLink) poData.aff_link = cmdOpts.affLink;
       const body: Record<string, unknown> = { purchase_order: poData };
       if (cmdOpts.commit) body.commit = cmdOpts.commit;
       const result = await client.put(client.buildPath(`/purchase_orders/${id}`), body);

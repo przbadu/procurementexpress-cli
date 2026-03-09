@@ -26,14 +26,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Auth login option merging now falls back to parent opts when subcommand opts are empty
+- Invoice create/update: added missing `--validation-date`, `--sage-exported`, `--confidence-score`, `--digital-invoice`, `--uploads` params (from Rails strong params)
+- Payment create: fixed nested attribute names to match Rails (`npayment_invoices_attributes`, `npayment_link_orders_attributes`, `npayment_comments_attributes`), added `--user-id`
+- PO payment: fixed to use `purchase_order_item_payments_attributes` and wrap in `{ payment: ... }`
+- Webhook create/update: added `--authentication-header`, fixed `webhook_attributes` → `webhook_attributes_attributes`
+- PO create/update: added `--aff-link` (approval flow link)
+- Auth update-profile: added `--first-name`, `--last-name`, `--email` (from Rails `api_user_params`)
 
 ### Changed (Skills)
 
+- **NEW: pex-purchase-requests** — Dedicated skill for the approver workflow (pending requests vs purchase orders distinction)
 - **pex-purchase-orders** — Added "Requests vs Purchase Orders" terminology guide, pending requests workflow, compliance section, file uploads section, mark-as-paid
+- **pex-invoices** — Clarified that `--line-items` is required for all invoices; added all create/update options from Rails strong params
+- **pex-payments** — Updated examples with correct nested attribute structure matching Rails
 - **pex-suppliers** — Added SAM.gov supplier audit commands
 - **pex-settings** — Added template forward command
-- **pex-setup** — Added `auth update-profile` command
-- **pex-invoices** — Clarified that `--line-items` is required for both standalone and PO-linked invoices; added separate examples for each; documented all create/update options and line item fields including `tax_exception` and `custom_field_values_attributes`
+- **pex-setup** — Updated `auth update-profile` with correct user fields from Rails
 
 ## [0.1.0] - 2026-03-09
 
