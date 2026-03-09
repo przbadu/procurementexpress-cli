@@ -19,10 +19,20 @@ export function registerAuthCommands(program: Command): void {
     .option("--client-secret <secret>", "OAuth2 client secret")
     .option("--base-url <url>", "API base URL")
     .option("--api-version <version>", "API version: v1 or v3")
-    .action(async (opts) => {
+    .action(async (_opts, cmd) => {
       const parentOpts = program.opts<GlobalOptions>();
       const profileName = getActiveProfileName();
       const format = resolveFormat(parentOpts);
+      // Merge: subcommand opts take priority, fall back to parent opts
+      // (Commander routes --token/--company-id to the root when both define them)
+      const localOpts = cmd.opts();
+      const opts = {
+        ...localOpts,
+        token: localOpts.token || parentOpts.token,
+        companyId: localOpts.companyId || parentOpts.companyId,
+        baseUrl: localOpts.baseUrl || parentOpts.baseUrl,
+        apiVersion: localOpts.apiVersion || parentOpts.apiVersion,
+      };
 
       if (opts.token && opts.companyId) {
         // V1 token auth
